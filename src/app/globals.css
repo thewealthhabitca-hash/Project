@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --color-ink: #0f1419;
+  --color-ink-muted: #5c6570;
+  --color-paper: #faf9f6;
+  --color-paper-warm: #f5f2eb;
+  --color-accent: #b8921f;
+  --color-accent-soft: #e8d99a;
+  --color-border: #e8e4dc;
+  /* Preview colours */
+  --color-buffer: #0d9488;
+  --color-debt: #6366f1;
+  --color-streak: #ea580c;
+  --color-buffer-soft: #ccfbf1;
+  --color-debt-soft: #e0e7ff;
+  --color-streak-soft: #ffedd5;
+  /* Layout */
+  --section-space: 5rem;
+  --section-space-lg: 7rem;
+  --content-narrow: 36rem;
+  --content-mid: 48rem;
+  --content-wide: 72rem;
+  --content-full: min(96rem, 100vw - 3rem);
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  /* Depth / elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 20, 25, 0.04);
+  --shadow-card: 0 4px 12px rgba(15, 20, 25, 0.06), 0 1px 3px rgba(15, 20, 25, 0.04);
+  --shadow-card-hover: 0 12px 28px rgba(15, 20, 25, 0.08), 0 4px 12px rgba(15, 20, 25, 0.04);
+  --shadow-elevated: 0 20px 40px rgba(15, 20, 25, 0.08), 0 8px 16px rgba(15, 20, 25, 0.04);
+  --shadow-glow: 0 0 60px rgba(13, 148, 136, 0.06), 0 0 24px rgba(99, 102, 241, 0.04);
+  /* Typography scale */
+  --text-hero: clamp(2.25rem, 5vw, 3.75rem);
+  --text-h1: clamp(1.875rem, 4vw, 2.25rem);
+  --text-h2: clamp(1.5rem, 3vw, 1.875rem);
+  --text-h3: clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-lead: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-micro: 0.625rem;
+  --leading-tight: 1.15;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.2em;
+}
+
+/* Problem section: massive headline */
+.problem-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.problem-punch {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.problem-insight {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased text-[var(--color-ink)] bg-white;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-normal);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  /* Lead / intro paragraph */
+  .text-lead {
+    font-size: var(--text-lead);
+    line-height: var(--leading-relaxed);
+  }
+  /* Section labels (e.g. "The problem", "How it works") */
+  .text-label {
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  /* Small supporting text */
+  .text-caption {
+    font-size: var(--text-small);
+    line-height: var(--leading-normal);
+  }
+  /* Section headlines (when not using h2) */
+  .headline-section {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .headline-sub {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+  }
+  .headline-hero {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+}
+
+/* Layout wrappers */
+.layout-narrow {
+  width: 100%;
+  max-width: var(--content-narrow);
+  margin-inline: auto;
+}
+.layout-mid {
+  width: 100%;
+  max-width: var(--content-mid);
+  margin-inline: auto;
+}
+.layout-wide {
+  width: 100%;
+  max-width: var(--content-wide);
+  margin-inline: auto;
+}
+.layout-full {
+  width: 100%;
+  max-width: var(--content-full);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  padding-block: var(--section-space);
+}
+
+.focal {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+/* Card for bento / tiles — with depth */
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-warm {
+  background: var(--color-paper-warm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+.card-warm:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Subtle gradient backgrounds for section depth */
+.bg-hero-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(250, 249, 246, 0.6) 50%, #ffffff 100%);
+}
+
+/* Finorio-style hero: light purple to white gradient */
+.bg-hero-finatorio {
+  background: linear-gradient(180deg, #e0e7ff 0%, #eef2ff 40%, #f5f3ff 70%, #ffffff 100%);
+}
+
+/* Section background: match hero theme (light violet to white) */
+.bg-section-theme {
+  background: linear-gradient(180deg, #eef2ff 0%, #f5f3ff 40%, #f5f3ff 70%, #ffffff 100%);
+}
+
+/* Single long page: one gradient from top to bottom */
+.bg-page-flow {
+  background: linear-gradient(
+    180deg,
+    #e0e7ff 0%,
+    #eef2ff 12%,
+    #f5f3ff 22%,
+    #ffffff 35%,
+    #ffffff 78%,
+    #f5f3ff 90%,
+    #eef2ff 100%
+  );
+}
+
+.bg-section-soft {
+  background: linear-gradient(180deg, var(--color-paper) 0%, rgba(255, 255, 255, 0.9) 100%);
+}
+
+.bg-section-warm {
+  background: linear-gradient(180deg, var(--color-paper-warm) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+/* CTA button depth */
+.btn-cta {
+  box-shadow: var(--shadow-card);
+}
+.btn-cta:hover {
+  box-shadow: var(--shadow-card-hover);
+}
